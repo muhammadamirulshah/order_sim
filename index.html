@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Acceptance Simulator</title>
+ 
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #141414, #000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #fff;
+    }
+ 
+    .card {
+        background: linear-gradient(180deg, #1f1f1f, #141414);
+        width: 420px;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 0 30px rgba(229,9,20,0.15);
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+ 
+    .title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #e50914;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+ 
+    label {
+        font-size: 13px;
+        color: #b3b3b3;
+        margin-top: 15px;
+        display: block;
+    }
+ 
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        background: #0f0f0f;
+        border: 1px solid #333;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 14px;
+    }
+ 
+    input:focus {
+        outline: none;
+        border-color: #e50914;
+        box-shadow: 0 0 6px rgba(229,9,20,0.6);
+    }
+ 
+    button {
+        margin-top: 25px;
+        width: 100%;
+        padding: 14px;
+        background: #e50914;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+ 
+    button:hover {
+        background: #f6121d;
+        box-shadow: 0 0 12px rgba(229,9,20,0.8);
+    }
+ 
+    .output {
+        margin-top: 25px;
+        padding: 15px;
+        border-radius: 8px;
+        background: #0f0f0f;
+        display: none;
+    }
+ 
+    .status {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 6px;
+    }
+ 
+    .accepted {
+        color: #2ecc71;
+    }
+ 
+    .rejected {
+        color: #e50914;
+    }
+ 
+    .reason {
+        font-size: 13px;
+        color: #b3b3b3;
+    }
+</style>
+</head>
+ 
+<body>
+ 
+<div class="card">
+<div class="title">Order Acceptance Simulator</div>
+ 
+    <label>Vehicle Registration No</label>
+<input type="text" id="regNo" placeholder="ABC1234">
+ 
+    <label>MIS (Months In Service)</label>
+<input type="number" id="mis" placeholder="e.g. 40">
+ 
+    <label>Mileage (KM)</label>
+<input type="number" id="mileage" placeholder="e.g. 120000">
+ 
+    <button onclick="checkOrder()">Evaluate Order</button>
+ 
+    <div class="output" id="outputBox">
+<div class="status" id="statusText"></div>
+<div class="reason" id="reasonText"></div>
+</div>
+</div>
+ 
+<script>
+function checkOrder() {
+    let regNo = document.getElementById("regNo").value;
+    let mis = parseInt(document.getElementById("mis").value);
+    let mileage = parseInt(document.getElementById("mileage").value);
+ 
+    let accepted = false;
+    let reason = "";
+ 
+    if (mileage > 150000) {
+        accepted = false;
+        reason = "Mileage exceeded 150,000 km";
+    }
+    else if (mis > 60) {
+        accepted = false;
+        reason = "MIS exceeded 60 months";
+    }
+    else if (mileage >= 100000) {
+        accepted = true;
+        reason = "Mileage ≥ 100,000 km and MIS within acceptable range";
+    }
+    else if (mis > 36) {
+        accepted = true;
+        reason = "MIS exceeded 36 months";
+    }
+    else {
+        accepted = false;
+        reason = "MIS ≤ 36 months and mileage below 100,000 km";
+    }
+ 
+    let outputBox = document.getElementById("outputBox");
+    let statusText = document.getElementById("statusText");
+    let reasonText = document.getElementById("reasonText");
+ 
+    outputBox.style.display = "block";
+ 
+    if (accepted) {
+        statusText.innerHTML = regNo + " — ORDER ACCEPTED";
+        statusText.className = "status accepted";
+    } else {
+        statusText.innerHTML = regNo + " — ORDER REJECTED";
+        statusText.className = "status rejected";
+    }
+ 
+    reasonText.innerText = "Reason: " + reason;
+}
+</script>
+ 
+</body>
+</html>
